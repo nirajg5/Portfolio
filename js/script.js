@@ -44,3 +44,28 @@ document.addEventListener("keydown", (event) => {
 });
 
 document.querySelector("#current-year").textContent = new Date().getFullYear();
+
+const projectsToggle = document.querySelector("#projects-toggle");
+const extraProjects = document.querySelectorAll(".project-card-extra");
+const visibleProjectCount = document.querySelector("#projects-visible-count");
+
+if (projectsToggle && extraProjects.length > 0) {
+  projectsToggle.addEventListener("click", () => {
+    const isExpanded = projectsToggle.getAttribute("aria-expanded") === "true";
+    const nextExpanded = !isExpanded;
+
+    extraProjects.forEach((card) => {
+      card.hidden = !nextExpanded;
+    });
+
+    projectsToggle.setAttribute("aria-expanded", String(nextExpanded));
+    projectsToggle.querySelector(".projects-toggle-label").textContent = nextExpanded
+      ? "Show fewer projects"
+      : "Show more projects";
+    projectsToggle.querySelector(".projects-toggle-arrow").textContent = nextExpanded ? "↑" : "↓";
+
+    if (visibleProjectCount) {
+      visibleProjectCount.textContent = nextExpanded ? String(3 + extraProjects.length) : "3";
+    }
+  });
+}
