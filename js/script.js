@@ -48,6 +48,7 @@ document.querySelector("#current-year").textContent = new Date().getFullYear();
 const projectsToggle = document.querySelector("#projects-toggle");
 const extraProjects = document.querySelectorAll(".project-card-extra");
 const visibleProjectCount = document.querySelector("#projects-visible-count");
+const initialProjectCount = document.querySelectorAll(".project-card:not(.project-card-extra)").length;
 
 if (projectsToggle && extraProjects.length > 0) {
   projectsToggle.addEventListener("click", () => {
@@ -65,7 +66,9 @@ if (projectsToggle && extraProjects.length > 0) {
     projectsToggle.querySelector(".projects-toggle-arrow").textContent = nextExpanded ? "↑" : "↓";
 
     if (visibleProjectCount) {
-      visibleProjectCount.textContent = nextExpanded ? String(3 + extraProjects.length) : "3";
+      visibleProjectCount.textContent = String(
+        nextExpanded ? initialProjectCount + extraProjects.length : initialProjectCount
+      );
     }
   });
 }
